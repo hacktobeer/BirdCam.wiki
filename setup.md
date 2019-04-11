@@ -55,17 +55,17 @@ threshold 3000
 event_gap 30
 stream_port 0
 webcontrol_port 0
-on_movie_end /home/pi/send-and-delete.sh (this script will push the pictures and movie to Google Drive and send out an email, see below)
+on_movie_end /home/pi/upload-and-delete.sh (this script will push the pictures and movie to Google Drive and send out an email, see below)
 ```
 
-This is our send-and-delete.sh script:
+This is our upload-and-delete.sh script:
 ```
 #!/bin/bash
 rclone -v move --config /home/pi/.config/rclone/rclone.conf /var/lib/motion/ birdcam:birdcam --delete-after --include *.jpg --include *.avi
-echo "Movie created in Google Drive" |  mail -s "Bird Camera has detected Motion!" [YOUR EMAIL ADDRESS]  
+echo "Movie created in Google Drive" |  mail -s "Bird Camera has detected Motion!" $EMAIL  
 ```
 
-How to setup Rclone can be found [here](https://www.hackster.io/uladzislau-bayouski/rclone-the-cloud-connected-048422).
+We use RClone to upload the pictures and vids to Google Drive for easy sharing. How to setup RClone can be found [here](https://www.hackster.io/uladzislau-bayouski/rclone-the-cloud-connected-048422).
 
 ### TP-Link Smartplug HS100
 The Smart Plug is connected to our home wifi and controlled by a Python library to be able to turn the webcam on and off. 
@@ -78,3 +78,5 @@ We are using the below commands to turn the smart plug (and the webcam) on and o
 /home/pi/tplink/tplink_smartplug.py -t [IP ADDRESS OF PLUG] -c on
 /home/pi/tplink/tplink_smartplug.py -t [IP ADDRESS OF PLUG] -c off
 ```
+
+In general we run tmux on the Pi and have motion, ffmpeg and htop running there. 
