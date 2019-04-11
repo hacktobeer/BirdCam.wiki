@@ -8,10 +8,10 @@ As a side project my son and I decided to build a bird nest box with a camera. W
 The nest box was build and painted by my son and his grandpa from some wood. Nothing fancy here, but a fun thing to do. The roof is angled so we were worried the webcam would not fit easily, luckily we chose a webcam that came with a hinge to install so the camera could be put in any angle we wanted.
 
 ### Camera
-We wanted a camera that could do day and night (IR) vision and was easy to install. First we considered a Raspberry Pi with the night camera and seperate IR leds. In the end we went for a wired camera with integrated IR leds and a Power-over-Ethernet connection for easy installation. We could have chosen a wireless camera but as we had a ethernet connection nearby we chose the wired version. It's a [GolBong HD Network Bird Box Camera model 4901](http://www.golbong.com/productshow.asp?productID=2682){:target="_blank"} that can be bought in the EU from [Green Backyard](https://green-backyard.com/collections/bird-box-camera/products/ip-bird-box-camera/) for 109 EUR. Installation was super easy and after connecting it to our home network through the switch we got a video strea right away. The camera supports 1920x1080 at 25 fps over an RTSP stream which is good enough for our purpose.
+We wanted a camera that could do day and night (IR) vision and was easy to install. First we considered a Raspberry Pi with the night camera and separate IR LEDs. In the end we went for a wired camera with integrated IR LEDs and a Power-over-Ethernet connection for easy installation. We could have chosen a wireless camera but as we had a ethernet connection nearby we chose the wired version. It's a [GolBong HD Network Bird Box Camera model 4901](http://www.golbong.com/productshow.asp?productID=2682 that can be bought in the EU from [Green Backyard](https://green-backyard.com/collections/bird-box-camera/products/ip-bird-box-camera/) for 109 EUR. Installation was super easy and after connecting it to our home network through the switch we got a video stream right away. The camera supports 1920x1080 at 25 fps over an RTSP stream which is good enough for our purpose.
 
 ### TP-Link Smart Plug HS100
-To be able to turn the camera on and off remotly we chose to connect it up to a Smart Plug. The Smart Plug is not connected to the TP-Link cloud and is controlled through a Python script from the Raspberry Pi.
+To be able to turn the camera on and off remotely we chose to connect it up to a Smart Plug. The Smart Plug is not connected to the TP-Link cloud and is controlled through a Python script from the Raspberry Pi.
 
 ### Raspberry Pi 3 B+
 The platform running the streaming software, motion detection and other control bits and pieces is running on the Raspberry. It's an awesome piece of hardware that runs this load easily. We bought a starter kit for 69 EUR that included the board, case, SD card and power supply.
@@ -55,7 +55,7 @@ threshold 3000
 event_gap 30
 stream_port 0
 webcontrol_port 0
-on_movie_end /home/pi/send-and-delete.sh (this script will push the picures and movie to Google Drive and send out an email, see below)
+on_movie_end /home/pi/send-and-delete.sh (this script will push the pictures and movie to Google Drive and send out an email, see below)
 ```
 
 This is our send-and-delete.sh script:
