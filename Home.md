@@ -7,6 +7,8 @@ Hardware used for this project:
 - Golbong HD IR camera 4901
 - TP-Link SmartPlug HS100
 
+Youtube Live stream can be found at https://www.youtube.com/channel/UC1Pf8IP4lVH4J-U2FYaacww/live
+
 See the [setup](setup) wiki page for a detailed description of our setup. The repo contains the scripts we are using and are referenced in the setup wiki page.
 
 Feel free to open up an issue if you have any questions.
