@@ -18,6 +18,7 @@ The platform running the streaming software, motion detection and other control 
 
 ### Hardware schema
 See below for a schematic overview of our setup.
+![HardwareSchema](https://github.com/hacktobeer/BirdCam/blob/master/birdcam-diagram.jpg)
 
 ## Software
 ### Raspbian Stretch Lite
