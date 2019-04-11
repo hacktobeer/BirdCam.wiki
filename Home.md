@@ -1,1 +1,7 @@
 Welcome to the BirdCam wiki!
+
+As a side project my son and I decided to build a bird nest box with a camera. We wanted to include day and night vision, live Youtube streaming, motion detection and the automatic notification and uploading of pictures and videos to Google Photos when activity is detected in the nest box. 
+
+See the [setup](../setup) wiki page for a detailed description of our setup. The repo contains the scripts we are using and are referenced in the setup wiki page.
+
+Feel free to open up an issue if you have any questions.
