@@ -30,7 +30,7 @@ ffmpeg is the software we use to read the RTSP stream from the camera and stream
 ```
 Replace the RTSP_URL with the URL from the webcam and the YOUTUBE flags with the URL and KEY from your live stream.
 
-The webcam URL for our webcam with the default admin/admin credentialsis:
+The webcam URL for our webcam with the default admin/admin credentials is:
 ```
 rtsp://[IP ADDRESS WEBCAM]/user=admin&password=tlJwpbo6&channel=2&stream=0.sdp?real_stream
 ```
@@ -57,10 +57,14 @@ stream_port 0
 webcontrol_port 0
 on_movie_end /home/pi/send-and-delete.sh (this script will push the picures and movie to Google Drive and send out an email, see below)
 ```
+
+This is our send-and-delete.sh script:
+```
 #!/bin/bash
 rclone -v move --config /home/pi/.config/rclone/rclone.conf /var/lib/motion/ birdcam:birdcam --delete-after --include *.jpg --include *.avi
 echo "Movie created in Google Drive" |  mail -s "Bird Camera has detected Motion!" [YOUR EMAIL ADDRESS]  
 ```
+
 How to setup Rclone can be found [here](https://www.hackster.io/uladzislau-bayouski/rclone-the-cloud-connected-048422).
 
 ### TP-Link Smartplug HS100
