@@ -79,5 +79,10 @@ We are using the below commands to turn the smart plug (and the webcam) on and o
 /home/pi/tplink/tplink_smartplug.py -t [IP ADDRESS OF PLUG] -c on
 /home/pi/tplink/tplink_smartplug.py -t [IP ADDRESS OF PLUG] -c off
 ```
+As we do not want the smart plug to connect to the TP-Link Cloud we make sure the TP-Link cloud server resolves to localhost by adding below line to /etc/hosts:
+```
+$ /home/pi/tplink/tplink_smartplug.py -t [IP ADDRESS OF PLUG] -c cloudinfo | grep server
+$ echo "127.0.0.1 n-devs.tplinkcloud.com" >> /etc/hosts
+```
 
 In general we run tmux on the Pi and have motion, ffmpeg and htop running there. 
